@@ -49,9 +49,8 @@ Tarkemmat tiedot ovat ohjelman ohjeessa.
 
 ## Kortiston luettelot
 
-Mukana on kaksi kortiston luetteloa litteroituna PDF-tiedostoksi. Kummassakin on kartta kortitetuista alueista.
+Mukana on kortiston luettelo litteroituna PDF-tiedostoksi. 
 
-- [Tuomiokirjakortisto_618673435.pdf](Tuomiokirjakortisto_618673435.pdf): Luettelo ja ohjeita kortiston käyttäjille (Luettelo 624). Kortiston osat, yleiset ohjeet, pitäjien lyhenteet, tuomiokirjojen entiset ja nykyiset signumit sekä kortituksessa käytetty hakusanasto. 26 sivua.
 - [Tuomiokirjakortisto_Ita-Suomi_ja_Lansi-Suomi_618661883.pdf](Tuomiokirjakortisto_Ita-Suomi_ja_Lansi-Suomi_618661883.pdf): Tuomiokirjakortisto Itä-Suomi ja Länsi-Suomi. Kortituksen tarkoitus ja periaatteet, kortitetut alueet, tuomiokirjasignumit, arkistolaatikoiden sisältö hakusanoittain ja hakusanojen aakkosellinen luettelo. 65 sivua.
 
 Tiedostojen nimissä olevat numerot ovat aineistojen tunnuksia Kansallisarkiston Astia-palvelussa.
@@ -62,7 +61,6 @@ Tiedostojen nimissä olevat numerot ovat aineistojen tunnuksia Kansallisarkiston
 |---|---|
 | `index.html` | Hakukone. Sama tiedosto kuin seuraava, jotta ohjelma avautuu suoraan sivuston etusivulta. |
 | `itasuomen-tuomiokirjakortisto.html` | Hakukone ladattavaksi omalle koneelle. |
-| `Tuomiokirjakortisto_618673435.pdf` | Luettelo ja ohjeita kortiston käyttäjille. |
 | `Tuomiokirjakortisto_Ita-Suomi_ja_Lansi-Suomi_618661883.pdf` | Tuomiokirjakortisto Itä-Suomi ja Länsi-Suomi. |
 | `LICENSE` | Ohjelmakoodin MIT-lisenssi. |
 
