@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Itä-Suomen tuomiokirjakortisto – hakukone, versio 1.0. Tekijä: Jari Aro (jari.t.aro at gmail.com). Lähdekoodi MIT-lisenssillä. -->
+<!-- Itä-Suomen tuomiokirjakortisto – hakukone, versio 1.1. Tekijä: Jari Aro (jari.t.aro at gmail.com). Lähdekoodi MIT-lisenssillä. -->
 <html lang="fi">
 <head>
 <meta charset="utf-8">
@@ -52,7 +52,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .top h1{font-size:clamp(30px,4.6vw,46px);color:#fff}
 .top .sub{margin:6px 0 18px;color:#c9dbe2;font-size:17px;max-width:70ch}
 #f{display:grid;gap:12px}
-.r1{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.r1{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-items:end}
 .r2{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
 .top label{display:grid;gap:4px;font-size:14px;color:#c9dbe2;font-weight:500;position:relative}
 .top input,.top select{height:46px;border:0;border-radius:8px;padding:0 12px;font-size:16px;background:#fff;color:#13212a;width:100%}
@@ -87,10 +87,10 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
   <p class="sub">Haku Lappeen, Jääsken, Rannan ja Äyräpään kihlakuntien ja Kymenkartanon läänin tuomiokirjoista tehtyyn kortistoon vuosilta 1623–1700. <span id="tot">Ladataan aineistoa…</span></p>
   <form id="f" autocomplete="off">
    <div class="r1">
-    <label for="qName">Nimi (talonpoika tai säätyläinen)<input id="qName" type="search" placeholder="esim. Roiha &amp; Lakatti"></label>
+    <label for="qName"><span class="lb">Henkilön nimi<button type="button" class="lk" id="nmAll">Kaikki nimet</button></span><input id="qName" type="search" placeholder="esim. Roiha &amp; Lakatti" title="Talonpojan tai säätyläisen nimi"></label>
     <label for="qOcc"><span class="lb">Arvo tai ammatti<button type="button" class="lk" id="ogAll">Kaikki arvot</button></span><input id="qOcc" type="search" placeholder="esim. kirkkoherra tai renki"></label>
     <label for="qKw" class="onkw" hidden><span class="lb">Asiasana<button type="button" class="lk" id="kwAll">Kaikki asiasanat</button></span><input id="qKw" type="search" placeholder="esim. aarre tai velka"><div id="sug" role="listbox"></div></label>
-    <label for="qPlace">Paikannimi tai kotipaikka<input id="qPlace" type="search" placeholder="esim. Korpijärvi tai Skogby"></label>
+    <label for="qPlace"><span class="lb">Paikka<button type="button" class="lk" id="plAll">Kaikki paikat</button></span><input id="qPlace" type="search" placeholder="esim. Korpijärvi tai Skogby" title="Paikannimi, paikan sijainti tai henkilön kotipaikka"></label>
     <label for="qTxt">Sana kortin tekstissä<input id="qTxt" type="search" placeholder="esim. silta tai murha"></label>
    </div>
    <div class="r2">
@@ -149,10 +149,14 @@ details.help ul{padding-left:18px;margin:0}
     <li><b>Kirjoitusvariantit</b> yhdistää saman nimen kirjoitusasut: w/v, f/ff/v, ck/k, ch/h, z/s, kaksoiskirjaimet, ä/e, etunimien venyttävä h (Påhl/Pål) ja päätteet -inen/-ain/-oin. <b>Väljä</b> sallii lisäksi 1–2 kirjaimen eron. <b>Tarkka</b> hakee nimen täsmälleen kirjoitettuna. Kun sanoja on useita, niiden kaikkien on osuttava samaan henkilöön.</li>
     <li id="helpOps"><b>Jokerimerkit:</b> tähti (*) tai prosenttimerkki (%) korvaa minkä tahansa määrän merkkejä ja alaviiva (_) yhden merkin. Ne käyvät sanan alkuun, keskelle ja loppuun: <i>Hämäl*</i>, <i>*läinen</i>, <i>H*nen</i>, <i>Hämäl_inen</i>. Jokerit toimivat kaikissa hakukentissä. Kortin tekstissä, asiasanoissa ja arvoissa jokeri pysyy yhden sanan sisällä: <i>sil*a</i> löytää sanat silta ja sillalla, mutta ei kahta eri sanaa. Nimessä on oltava vähintään kaksi kirjainta jokerien lisäksi.</li>
     <li><b>Useita henkilöitä:</b> yhdistä henkilöt merkeillä &amp; (ja), / (tai) ja ! (ei). <i>Roiha &amp; Lakatti</i> hakee sivut, joilla mainitaan molemmat, <i>Roiha / Lakatti</i> sivut, joilla mainitaan jompikumpi, ja <i>Roiha !Lakatti</i> sivut, joilla on Roiha mutta ei Lakattia. Henkilössä voi olla useita sanoja (<i>Matts Hämäläinen</i>), ja sulkeilla voi ryhmitellä: <i>(Roiha / Lakatti) !Pauilainen</i>. Ilman sulkeita ! sitoo ensin, sitten &amp; ja viimeisenä /. Tai-merkiksi käy myös pystyviiva |.</li>
-    <li><b>Nimi</b> hakee suku- ja liikanimistä, henkilöistä ja ristimänimistä: kortin otsikosta, nimen kirjoitusmuodosta tuomiokirjassa ja henkilökorttien hakasulkulisäyksistä, joissa on usein tunnettu nimimuoto (<i>[Ericus Martini]</i>). Tuloksessa kursiivilla on nimi siinä muodossa, jonka kortti antaa juuri tästä kohdasta.</li>
+    <li><b>Henkilön nimi</b> hakee suku- ja liikanimistä, henkilöistä ja ristimänimistä: kortin otsikosta, nimen kirjoitusmuodosta tuomiokirjassa ja henkilökorttien hakasulkulisäyksistä, joissa on usein tunnettu nimimuoto (<i>[Ericus Martini]</i>). Tuloksessa kursiivilla on nimi siinä muodossa, jonka kortti antaa juuri tästä kohdasta.</li>
+    <li><b>Kaikki nimet</b> avaa luettelon korttien nimistä: suku- ja liikanimet, henkilöt, ristimänimet ja etunimet. Saman nimen kirjoitusasut ovat yhdellä rivillä samoin säännöin kuin haussa, ja rivillä näkyvät myös nimen muut yleisimmät kirjoitusasut. Luku on niiden sivujen määrä, joilla nimi on juuri sen kortiston osan kortin nimenä. Luettelon voi järjestää yleisyyden tai aakkosten mukaan ja rajata kirjoittamalla. Napsautus hakee nimen täsmäyksellä <i>Kirjoitusvariantit</i>. Kun haku on rajattu, esimerkiksi pitäjään ja vuosiin, luettelossa ovat vain niiden sivujen nimet, ja napsautus lisää nimen hakuun &amp;-merkillä.</li>
+    <li><b>Tarkenteet:</b> luettelosta valitun nimen edessä on hakukentässä tarkenne, joka rajaa, mistä sana haetaan: <i>sukunimi:Karhu</i> hakee suku- ja liikanimikortin nimestä, <i>henkilö:Mellin</i> henkilökortin nimestä, <i>ristimänimi:Brusius</i> ristimänimikortin nimestä ja <i>etunimi:Matz</i> suku- ja liikanimikortin tai henkilökortin etunimestä. Näin tulos on sama kuin luettelon luku. Ilman tarkennetta sana haetaan kaikista nimikentistä: kortin nimestä, muista nimistä, kirjoitusmuodosta ja hakasulkulisäyksistä. Tarkenteen voi kirjoittaa itsekin ja yhdistää muihin sanoihin: <i>etunimi:Matz sukunimi:Karhu</i>.</li>
+    <li><b>Nimiluettelon rajat:</b> kirjoitusasut yhdistetään mekaanisesti, joten samalla rivillä voi olla eri nimiä ja saman nimen asuja eri riveillä. Kortin nimeä verrataan kokonaisena, joten monisanainen nimi (<i>Christer Philpusson</i>) on oma rivinsä. Etunimi on kortin muun nimen ensimmäinen sana, joten isännimet eivät ole etunimiluettelossa. Epävarma lukema näkyy nimessä kysymysmerkkinä.</li>
     <li><b>Arvo tai ammatti</b> on korteissa valmiiksi suomeksi. Haku osuu myös sanan osaan: <i>vouti</i> löytää myös kruununvoudit ja siltavoudit. Haku <i>kirkkoherra</i> löytää myös kirkkoherrojen lesket ja vaimot. <b>Kaikki arvot ja ammatit</b> avaa luettelon, ja <b>Löytyneet arvot ja ammatit</b> -luettelosta voi poistaa ne, joita ei halua mukaan. Lautamiehiä, neljännesmiehiä ja kuudennusmiehiä ei ole henkilökorteissa, mutta heidät on usein merkitty suku- ja liikanimikortteihin.</li>
     <li class="onkw" hidden><b>Asiasana:</b> kirjoita sana, niin näet ehdotukset. <b>Kaikki asiasanat</b> avaa luettelon sivumäärineen. Sen voi järjestää kortiston omiin pääryhmiin, yleisyyden tai aakkosten mukaan ja rajata kirjoittamalla. Pääryhmän voi hakea myös kokonaan. Kun haku on rajattu, esimerkiksi pitäjään, luettelossa ovat vain niiden sivujen asiasanat. Kun asiasanakortissa on useita viitteitä, tuloksessa näkyy se selitteen osa, joka on kortissa tämän sivun viitteen alla. Kolme pistettä (…) selitteen lopussa kertoo, että kortissa on tekstiä myös muiden viitteiden alla. Korttimerkki avaa koko kortin.</li>
-    <li><b>Paikannimi tai kotipaikka</b> hakee paikannimikorteista, paikkojen sijainneista (kylä ja pitäjä) ja henkilöiden kotipaikoista nimen alkuosalla. Mukana ovat myös arkistolaisen korttiin lisäämät nykynimet (<i>[Nuijamaa]</i>). Kirjoitusvariantit yhdistetään kuten nimissä (w/v, ck/k, kaksoiskirjaimet, ä/e), ja vähintään kuuden kirjaimen haussa viimeinen kirjain saa vaihtua, jotta taivutetut muodot löytyvät: <i>Korpijärvi</i> löytää myös muodon Korpijärven. Väljä täsmäys sallii lisäksi yhden kirjaimen eron missä tahansa kohdassa ja yhdeksän kirjaimen haussa kahden, joten mukaan tulee samankaltaisia nimiä. Jokerimerkillä alkava haku etsii nimen keskeltäkin: <i>*niemi</i>.</li>
+    <li><b>Paikka</b> hakee paikannimikorteista, paikkojen sijainneista (kylä ja pitäjä) ja henkilöiden kotipaikoista nimen alkuosalla. Mukana ovat myös arkistolaisen korttiin lisäämät nykynimet (<i>[Nuijamaa]</i>). Kirjoitusvariantit yhdistetään kuten nimissä (w/v, ck/k, kaksoiskirjaimet, ä/e), ja vähintään kuuden kirjaimen haussa viimeinen kirjain saa vaihtua, jotta taivutetut muodot löytyvät: <i>Korpijärvi</i> löytää myös muodon Korpijärven. Väljä täsmäys sallii lisäksi yhden kirjaimen eron missä tahansa kohdassa ja yhdeksän kirjaimen haussa kahden, joten mukaan tulee samankaltaisia nimiä. Jokerimerkillä alkava haku etsii nimen keskeltäkin: <i>*niemi</i>. Lainausmerkeissä oleva nimi haetaan kokonaisena eikä alkuosana: <i>"Lappee"</i> ei löydä Lappeenrantaa<i></i>. Kirjoitusvariantit yhdistetään silloinkin, paitsi tarkassa täsmäyksessä.</li>
+    <li><b>Kaikki paikat</b> avaa luettelon paikannimikorttien nimistä sekä paikkojen sijainneista ja henkilöiden kotipaikoista. Luettelon voi rajata jompaankumpaan. Kirjoitusasut on yhdistetty samoin säännöin kuin haussa, ja paikannimikortin nimen alla on paikan laji. Luetteloa voi rajata kirjoittamalla, myös lajilla (<i>niitty</i>, <i>silta</i>). Luku on niiden sivujen määrä, joilla nimi on paikannimenä, sijaintina tai kotipaikkana. Napsautus hakee juuri sen nimen täsmäyksellä <i>Kirjoitusvariantit</i>: paikkakenttään tulee nimi lainausmerkeissä.</li>
     <li><b>Sana kortin tekstissä</b> hakee korttien koko tekstistä ja litteroijan huomautuksista, myös sanan osalla: <i>silta</i>, <i>murha</i>, <i>noit</i>. Useiden sanojen on oltava samassa kortissa. Lainausmerkeissä oleva teksti haetaan yhtenäisenä: <i>"talon omistaja"</i>. Selitteet ovat korteissa suomeksi, lainaukset lähteen kielellä. Kirjoitusvariantteja ei tässä yhdistetä.</li>
     <li><b>Kortiston osa</b> rajaa haun yhteen osaan. Esimerkiksi kaikki suomenkieliset tekstikohdat saa näkyviin valitsemalla osan ja jättämällä muut kentät tyhjiksi.</li>
     <li><b>Pitäjä</b> on se, jonka käräjillä asia käsiteltiin. Usein käräjät olivat kahden tai kolmen pitäjän yhteiset. Koko kihlakunnan käräjiltä mukaan otetaan sivut, joiden jossakin kortissa mainitaan valittu pitäjä.</li>
@@ -181,7 +185,7 @@ details.help ul{padding-left:18px;margin:0}
     <li><b>Vanha selain.</b> Värit vaativat selaimen, joka on päivitetty vuonna 2024 tai sen jälkeen (Chrome ja Edge 123, Firefox 120, Safari 17.5). Vanhemmassa selaimessa haku toimii ja tulokset näkyvät, mutta hakulomakkeen tekstit, korttimerkit, palkit ja osumien korostus eivät erotu.</li>
    </ul>
    <p class="mut">Lähde: Kansallisarkisto, Tuomiokirjakortisto, Itä-Suomen osa. Kortit on litteroitu Astia-palvelun kuvista. Kuvanumerot on sovitettu Kansallisarkiston tuomiokirjojen sisältöhaun avulla 26.12.2026. Ohjelma perustuu Käkisalmen tuomiokirjakortiston hakukoneeseen, ja sen lähdekoodi on MIT-lisenssin alainen. Kirjasimet Alegreya ja Alegreya Sans ovat sivun sisällä (SIL Open Font License 1.1).</p>
-   <p class="mut" id="helpTekija"><b>Tekijä:</b> Jari Aro, jari.t.aro at gmail.com<br><b>Versio:</b> 1.0</p>
+   <p class="mut" id="helpTekija"><b>Tekijä:</b> Jari Aro, jari.t.aro at gmail.com<br><b>Versio:</b> 1.1</p>
   </details>
  </aside>
 
@@ -224,17 +228,17 @@ details.help ul{padding-left:18px;margin:0}
 .kwctl input[type=search]{flex:1 1 220px;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--card);color:var(--ink)}
 .kwchk{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
 .kwchk input{width:20px;height:20px;accent-color:var(--wax)}
-#kwAbc,#ogAbc{display:flex;flex-wrap:wrap;gap:4px}
-#kwAbc:empty,#ogAbc:empty{display:none}
-#kwAbc button,#ogAbc button{min-width:34px;height:34px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+#kwAbc,#ogAbc,#nmAbc{display:flex;flex-wrap:wrap;gap:4px}
+#kwAbc:empty,#ogAbc:empty,#nmAbc:empty{display:none}
+#kwAbc button,#ogAbc button,#nmAbc button{min-width:34px;height:34px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
 .kwd{display:flex;flex-direction:column;overflow:hidden}
-#kwList,#ogList{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 16px;align-content:start;overflow:auto;flex:0 1 52vh;min-height:120px;border-block:1px solid var(--line);padding-block:6px}
-#kwList button,#ogList button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:6px 8px;border-radius:6px;cursor:pointer;font-size:15px;line-height:1.3;min-height:34px}
-#kwList button:hover,#ogList button:hover{background:var(--chip)}
-#kwList small,#ogList small{color:var(--mut);white-space:nowrap}
-#kwList p,#ogList p{grid-column:1/-1;padding:8px}
-#ogList button{flex-wrap:wrap;row-gap:0}
-#ogList em{flex:1 0 100%;font-style:normal;font-size:13.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kwList,#ogList,#nmList{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 16px;align-content:start;overflow:auto;flex:0 1 52vh;min-height:120px;border-block:1px solid var(--line);padding-block:6px}
+#kwList button,#ogList button,#nmList button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:6px 8px;border-radius:6px;cursor:pointer;font-size:15px;line-height:1.3;min-height:34px}
+#kwList button:hover,#ogList button:hover,#nmList button:hover{background:var(--chip)}
+#kwList small,#ogList small,#nmList small{color:var(--mut);white-space:nowrap}
+#kwList p,#ogList p,#nmList p{grid-column:1/-1;padding:8px}
+#ogList button,#nmList button{flex-wrap:wrap;row-gap:0}
+#ogList em,#nmList em{flex:1 0 100%;font-style:normal;font-size:13.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kwh{grid-column:1/-1;font-size:18px;margin-top:8px;padding:2px 8px}
 #kwList .kwg{display:inline;width:auto;min-height:0;padding:2px 6px;font:500 14px "Alegreya Sans",system-ui,sans-serif;color:var(--wax);text-decoration:underline}
 #kwAbc select{max-width:100%}
@@ -272,7 +276,7 @@ u.d{text-decoration-style:double}
 .foot{border-top:1px solid var(--line);color:var(--mut);font-size:15px;padding-block:18px 28px}
 .foot p{margin:0}
 </style>
-<footer class="foot"><div class="wrap"><p>Itä-Suomen tuomiokirjakortisto – hakukone, versio 1.0 · Tekijä: Jari Aro (jari.t.aro at gmail.com) · Ohjelma MIT-lisenssillä, kortistoaineisto Kansallisarkisto</p></div></footer>
+<footer class="foot"><div class="wrap"><p>Itä-Suomen tuomiokirjakortisto – hakukone, versio 1.1 · Tekijä: Jari Aro (jari.t.aro at gmail.com) · Ohjelma MIT-lisenssillä, kortistoaineisto Kansallisarkisto</p></div></footer>
 <div id="toast" role="status"></div>
 <div id="aiBox" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="aiTitle">
  <div class="dlg">
@@ -322,6 +326,22 @@ u.d{text-decoration-style:double}
   <div id="kcNote"></div>
   <div><b>Kortin viitteet tuomiokirjoihin</b><ul id="kcRefs"></ul></div>
   <div class="row2"><button class="sbtn" type="button" id="kcClose">Sulje</button></div>
+ </div>
+</div>
+
+<div id="nmBox" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="nmTitle">
+ <div class="dlg kwd">
+  <h2 id="nmTitle">Nimet</h2>
+  <p id="nmInfo" class="mut"></p>
+  <div class="kwctl">
+   <select class="sbtn" id="nmKind" aria-label="Luettelo"></select>
+   <input id="nmFilter" type="search" placeholder="Rajaa luetteloa" aria-label="Rajaa luetteloa">
+   <select class="sbtn" id="nmSort" aria-label="Luettelon järjestys"><option value="n">Yleisimmät ensin</option><option value="a">Aakkosjärjestys</option></select>
+   <label class="kwchk"><input type="checkbox" id="nmScope">Vain nykyisen haun tuloksista</label>
+  </div>
+  <div id="nmAbc"></div>
+  <div id="nmList"></div>
+  <div class="row2"><button class="sbtn" type="button" id="nmClose">Sulje</button></div>
  </div>
 </div>
 
@@ -484,27 +504,39 @@ function parseNames(q){
   return e;
 }
 
+// Tarkenne sanan edessä rajaa, mistä sana haetaan: sukunimi: suku- ja liikanimikortin nimestä, henkilö: henkilökortin nimestä,
+// ristimänimi: ristimänimikortin nimestä ja etunimi: suku- ja liikanimikortin tai henkilökortin etunimestä (muun nimen
+// ensimmäinen sana). Kortin nimeä verrataan kokonaisena. Ilman tarkennetta sana haetaan kaikista nimikentistä.
+// Nimiluettelot hakevat tarkenteella, joten luettelon luku on sama kuin haun tulos.
+const NQ=/^(sukunimi|henkilö|henkilo|ristimänimi|ristimanimi|etunimi):(.+)$/i;
+const NQO={sukunimi:KS,henkilö:KH,henkilo:KH,ristimänimi:KR,ristimanimi:KR,etunimi:-1};
 // Jokaiselle henkilölle: mitkä otsikkonimet, muut nimet, kirjoitusmuodot ja hakasulkulisäykset kukin sana löytää valitulla täsmäystavalla
 function prepNames(node,mode){
   if(!node)return;
   if(node.op!=='p'){prepNames(node.a,mode);prepNames(node.b,mode);return}
   node.mode=mode;
+  const tk=node.toks.map(t=>{const m=NQ.exec(t);return m?[NQO[m[1].toLowerCase()],m[2]]:[0,t]}),none=new Set();
+  node.w=tk.map(x=>x[0]);                   // tarkenne: kortiston osa, -1 = etunimi, 0 = ei tarkennetta
   const find=(T,q,extra)=>{const s=new Set();T.forEach((ts,i)=>{if(ts.some(([r,k,sk])=>tokMatch(q,r,k,mode,nkey)||tokMatch(q,r,sk,mode,skey))||(extra&&i&&extra(i)))s.add(i)});return s};
-  node.sn=node.toks.map(q=>find(TSN,q,i=>tokMatch(q,M.sn[i],SNK[i],mode,skey)));
-  node.fn=node.toks.map(q=>find(TFN,q));
-  node.wr=node.toks.map(q=>find(TWR,q));
-  node.hk=node.toks.map(q=>find(THK,q));
+  const whole=q=>{const s=new Set();M.sn.forEach((r,i)=>{if(i&&tokMatch(q,r,SNK[i],mode,skey))s.add(i)});return s};                       // kortin nimi kokonaisena
+  const first=q=>{const s=new Set();TFN.forEach((ts,i)=>{if(ts.length&&tokMatch(q,ts[0][0],ts[0][1],mode,nkey))s.add(i)});return s};   // muun nimen ensimmäinen sana
+  node.sn=tk.map(([w,q])=>w>0?whole(q):w?none:find(TSN,q,i=>tokMatch(q,M.sn[i],SNK[i],mode,skey)));
+  node.fn=tk.map(([w,q])=>w<0?first(q):w?none:find(TFN,q));
+  node.wr=tk.map(([w,q])=>w?none:find(TWR,q));
+  node.hk=tk.map(([w,q])=>w?none:find(THK,q));
 }
 // Osuuko henkilömerkintä (osa o, alku j) kaikkiin sanoihin
 function hitsPerson(node,o,e,j){
   const sn=e[j],fn=e[j+1],wr=e[j+4],hk=o===KH?e[j+5]:0;
-  return node.toks.every((_,t)=>node.sn[t].has(sn)||node.fn[t].has(fn)||node.wr[t].has(wr)||(hk&&node.hk[t].has(hk)));
+  return node.toks.every((_,t)=>{const w=node.w[t];
+    return w?(w<0?(o===KS||o===KH)&&node.fn[t].has(fn):o===w&&node.sn[t].has(sn))
+      :node.sn[t].has(sn)||node.fn[t].has(fn)||node.wr[t].has(wr)||(hk&&node.hk[t].has(hk))});
 }
 // Kirjoitusasu, jolla merkintä näkyy löytyneiden luettelossa; tyhjä, jos haku osui vain etunimeen
 function variant(node,o,e,j){
   const sn=e[j];
   if(node.toks.some((_,t)=>node.sn[t].has(sn)))return M.sn[sn];
-  if(o===KR){const w=TWR[e[j+4]].filter(([r,k,sk])=>node.toks.some(q=>tokMatch(q,r,k,node.mode,nkey)||tokMatch(q,r,sk,node.mode,skey)));
+  if(o===KR){const w=TWR[e[j+4]].filter(([r,k,sk])=>node.toks.some((q,t)=>!node.w[t]&&(tokMatch(q,r,k,node.mode,nkey)||tokMatch(q,r,sk,node.mode,skey))));
     if(w.length)return w[w.length-1][0]}       // ristimänimikortti: kirjoitusmuodon sana, johon haku osui
   else if(node.toks.some((_,t)=>node.wr[t].has(e[j+4])&&!node.fn[t].has(e[j+1])))return M.sn[sn];
   return '';
@@ -537,8 +569,12 @@ function run(){
   const pq=st.p.trim();
   if(pq){
     const q=pq.replace(/[*%]$/,'');                      // loppujokeri ei muuta mitään: haku on aina alkuosahaku
+    const whole=/^["”“„](.*)["”“]$/.exec(pq);              // lainausmerkeissä: koko nimi, ei alkuosahakua
     let f;
-    if(WILD.test(q)){                                    // jokeri alussa tai keskellä: kuvio nimen alusta, loppu vapaa
+    if(whole){
+      const qk=gkey(whole[1]),ql=whole[1].trim().toLowerCase();
+      f=([raw,k])=>mode==='e'?raw.toLowerCase()===ql:!!qk&&k===qk;
+    }else if(WILD.test(q)){                              // jokeri alussa tai keskellä: kuvio nimen alusta, loppu vapaa
       const re=wildLen(q)?wildRe(q,mode==='e'?null:gkey,true,false):null;
       f=([raw,k])=>!!re&&re.test(mode==='e'?raw.toLowerCase():k);
     }else{
@@ -1036,6 +1072,166 @@ function pickOg(label,scoped){
   writeForm();$('qKw').value='';update();
 }
 
+/* ---------- nimi- ja paikkaluettelot ---------- */
+// Luettelon rivi on nimi: kirjoitusasut, joilla on sama hakuavain, ovat yhdellä rivillä (täsmäys Kirjoitusvariantit).
+// Rivin luku on niiden sivujen määrä, jotka haku löytää rivin hakusanalla. Nimiluettelon hakusanassa on tarkenne
+// (sukunimi:, henkilö:, ristimänimi: tai etunimi:), joten luku koskee vain sitä kortiston osaa ja nimen osaa.
+// Paikkaluettelon hakusana on nimi lainausmerkeissä: luvussa ovat sivut, joilla nimi on paikannimenä, sijaintina tai kotipaikkana.
+// t = luettelon nimi, pre = tarkenne, o = kortiston osa, w = [yksi, monta] rajatun luettelon selitteessä, on = mitä luku tarkoittaa, all = koko aineiston selite
+const NMKIND={
+  s:{t:'Suku- ja liikanimet',pre:'sukunimi:',o:KS,w:['suku- tai liikanimi','suku- ja liikanimeä'],on:'suku- ja liikanimikortin nimenä',
+    all:n=>`Suku- ja liikanimikorteissa on ${n} nimeä, kun kirjoitusasut yhdistetään.`},
+  h:{t:'Henkilöt',pre:'henkilö:',o:KH,w:['henkilökortin nimi','henkilökorttien nimeä'],on:'henkilökortin nimenä',
+    all:n=>`Henkilökorteissa on ${n} nimeä, kun kirjoitusasut yhdistetään.`},
+  r:{t:'Ristimänimet',pre:'ristimänimi:',o:KR,w:['ristimänimi','ristimänimeä'],on:'ristimänimikortin nimenä',
+    all:n=>`Ristimänimikorteissa on ${n} nimeä, kun kirjoitusasut yhdistetään.`},
+  e:{t:'Etunimet',pre:'etunimi:',w:['etunimi','etunimeä'],on:'suku- ja liikanimikortin tai henkilökortin etunimenä',
+    all:n=>`Suku- ja liikanimikorteissa ja henkilökorteissa on ${n} etunimeä, kun kirjoitusasut yhdistetään.`},
+  a:{t:'Kaikki paikat',pl:1,w:['paikka','paikkaa'],on:'paikannimenä, sijaintina tai kotipaikkana',
+    all:n=>`Aineistossa on ${n} paikannimeä, sijaintia ja kotipaikkaa, kun kirjoitusasut yhdistetään.`},
+  p:{t:'Vain paikannimikortit',pl:1,w:['paikannimikortin nimi','paikannimikorttien nimeä'],on:'paikannimenä, sijaintina tai kotipaikkana',
+    all:n=>`Paikannimikorteissa on ${n} paikannimeä, kun kirjoitusasut yhdistetään.`},
+  k:{t:'Vain sijainnit ja kotipaikat',pl:1,w:['sijainti tai kotipaikka','sijaintia ja kotipaikkaa'],on:'paikannimenä, sijaintina tai kotipaikkana',
+    all:n=>`Paikkojen sijainteina ja henkilöiden kotipaikkoina on ${n} eri nimeä, kun kirjoitusasut yhdistetään.`}};
+// Nimi hakukentän sanaksi: jäljelle jäävät merkit, jotka ovat hakuavaimessakin. Tähti vastaa yhtä merkkiä.
+const nmWord=s=>[...s].filter(ch=>/[a-zåäöüéæø*]/.test(ch.toLowerCase())).join('').replace(/\*/g,'_');
+const nmPick=(arr,f)=>{const o=[];arr.forEach((x,i)=>{if(f(x,i))o.push(i)});return o};
+let NM=null,nmLast=null,nmPlaces=false,nmView=null,nmStamp=null,nmTick=0;
+const nmSel={n:'s',p:'a'};
+function nmInit(){
+  const add=(m,k,i)=>{if(k){const a=m.get(k);a?a.push(i):m.set(k,[i])}};
+  // hakuavain -> nimet, joihin haku osuu sillä avaimella: kortin otsikkonimi kokonaisena ja etunimen ensimmäinen sana
+  const snK=new Map(),f1K=new Map();
+  SNK.forEach((k,i)=>{if(i)add(snK,k,i)});
+  TFN.forEach((ts,i)=>{if(ts.length)add(f1K,ts[0][1],i)});
+  const G={s:new Map(),h:new Map(),r:new Map(),e:new Map(),a:new Map()},SEC={[KS]:G.s,[KH]:G.h,[KR]:G.r};
+  // src: paikan lähde, 1 = paikannimikortti, 2 = sijainti tai kotipaikka
+  const put=(g,k,form,src,types)=>{if(!k||!form)return;
+    let e=g.get(k);if(!e)g.set(k,e={f:new Map(),ty:null,src:0});
+    e.f.set(form,(e.f.get(form)||0)+1);e.src|=src;
+    if(types){e.ty=e.ty||new Map();for(const x of types.split(/;\s*/))if(x)e.ty.set(x,(e.ty.get(x)||0)+1)}};
+  for(const c of C){
+    for(const o of HLO){const e=c[o];
+      for(let j=0;j<e.length;j+=7){
+        put(SEC[o],SNK[e[j]],M.sn[e[j]].trim(),0);
+        if(o!==KR&&TFN[e[j+1]].length)put(G.e,TFN[e[j+1]][0][1],TFN[e[j+1]][0][0],0);   // etunimi: muun nimen ensimmäinen sana
+        if(e[j+3])for(const [t,k] of HMT[e[j+3]])put(G.a,k,t,2)}}
+    const e=c[KP];
+    for(let j=0;j<e.length;j+=6){
+      const p=PLT[e[j]][0];if(p)put(G.a,p[1],p[0],1,M.pt[e[j+1]]);                      // paikannimi: nimen ensimmäinen osa
+      if(e[j+2])for(const [t,k] of HMT[e[j+2]])put(G.a,k,t,2)}}
+  const byN=(a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'fi');
+  const plainName=/^[A-Za-zÅÄÖåäöÜüÉéÆæØø]+$/;
+  const rows={};
+  for(const kind in G){const K=NMKIND[kind];rows[kind]=[];
+    for(const [k,e] of G[kind]){
+      const fs=[...e.f.entries()].sort(byN),rep=(!K.pl&&fs.find(f=>plainName.test(f[0]))||fs[0])[0];
+      const w=K.pl?rep:nmWord(clean(rep));                                    // hakusana ilman tarkennetta
+      if(!K.pl&&(!w||WILD.test(w)&&wildLen(w)<2))continue;                    // nimi, jota haku ei voi löytää
+      const others=fs.map(f=>f[0]).filter(f=>f!==rep),ty=e.ty?[...e.ty.entries()].sort(byN).map(t=>t[0]):[];
+      const sub=[ty.slice(0,3).join(', '),others.slice(0,4).map(plain).join(', ')+(others.length>4?' …':'')].filter(Boolean).join(' · ');
+      rows[kind].push({l:rep,a:clean(rep),w,q:K.pl?`"${rep}"`:K.pre+w,k,sub,src:e.src,s:[rep,...others].map(clean).concat(ty).join('\n').toLowerCase(),t:null})}
+    rows[kind].sort((x,y)=>x.a.localeCompare(y.a,'fi',{sensitivity:'base'})||(x.l<y.l?-1:x.l>y.l?1:0))}
+  rows.p=rows.a.filter(r=>r.src&1);rows.k=rows.a.filter(r=>r.src&2);
+  NM={snK,f1K,rows,all:{}};
+  nmStamp=new Int32Array(C.length);
+}
+// Rivin hakusanaan osuvat nimet: otsikkonimet tai etunimet. Sama vertailu kuin haussa.
+function nmSets(row,kind){
+  const q=row.w,wild=WILD.test(q);
+  if(kind==='e')return wild?nmPick(TFN,ts=>ts.length&&tokMatch(q,ts[0][0],ts[0][1],'v',nkey)):NM.f1K.get(row.k)||[];
+  return wild?nmPick(M.sn,(r,i)=>i&&tokMatch(q,r,SNK[i],'v',skey)):NM.snK.get(row.k)||[];
+}
+// Sivut nimen mukaan annetuista sivuista. ex: karsitut kirjoitusasut; only: haun kortiston osa (0 = kaikki).
+// Nimet: sivut otsikkonimen mukaan kortiston osittain ja etunimen mukaan. Paikat: sivujen määrä hakuavaimen mukaan.
+function nmIndex(cis,ex,only,places){
+  if(places){
+    const n=new Map(),seen=new Map();
+    for(const ci of cis){const c=C[ci];
+      const hits=ps=>{for(const p of ps){const k=p[1];if(k&&seen.get(k)!==ci){seen.set(k,ci);n.set(k,(n.get(k)||0)+1)}}};
+      if(!only||only===KP){const e=c[KP];
+        for(let j=0;j<e.length;j+=6){hits(PLT[e[j]]);if(e[j+3])hits(PWT[e[j+3]]);if(e[j+2])hits(HMT[e[j+2]]);if(e[j+4])hits(HKT[e[j+4]])}}
+      for(const o of HLO){if(only&&o!==only)continue;const e=c[o];
+        for(let j=0;j<e.length;j+=7){if(e[j+3])hits(HMT[e[j+3]]);if(o!==KH&&e[j+5])hits(HKT[e[j+5]])}}}
+    return {n};
+  }
+  const mk=a=>new Array(a.length).fill(null),put=(a,i,ci)=>{const x=a[i];if(!x)a[i]=[ci];else if(x[x.length-1]!==ci)x.push(ci)};
+  const X={[KS]:mk(M.sn),[KH]:mk(M.sn),[KR]:mk(M.sn),fn:mk(M.fn)};
+  for(const ci of cis){const c=C[ci];
+    for(const o of HLO){if(only&&o!==only)continue;const e=c[o];
+      for(let j=0;j<e.length;j+=7){
+        if(!ex.has(M.sn[e[j]]))put(X[o],e[j],ci);
+        if(o!==KR)put(X.fn,e[j+1],ci)}}}
+  return X;
+}
+// Onko haussa muita rajauksia kuin se, jonka luettelon napsautus vaihtaa? Paikkaluettelossa paikkaehtoa ei lasketa.
+const nmActive=places=>places?!!(state.n.trim()||state.o.trim()||state.t.trim()||state.k.length||state.kt||state.kg||state.ses>=0||state.sv>=0||state.r!==''||state.y1||state.y2||state.os):hit.active;
+// Nykyisen haun sivut täsmäyksellä Kirjoitusvariantit; paikkaluettelossa ilman paikkaehtoa, koska napsautus vaihtaa sen.
+function nmCases(places){
+  if(state.m==='v'&&!(places&&state.p.trim()))return res.map(r=>r[0]);
+  const keep=[state,res,hit];
+  state={...state,m:'v',p:places?'':state.p};run();
+  const cis=res.map(r=>r[0]);[state,res,hit]=keep;
+  return cis;
+}
+function renderNm(){
+  const kind=$('nmKind').value,K=NMKIND[kind],pl=!!K.pl,scoped=$('nmScope').checked,alpha=$('nmSort').value==='a',q=$('nmFilter').value.trim().toLowerCase();
+  const rows=NM.rows[kind],key=kind+(scoped?1:0);
+  if(!nmView||nmView.key!==key){            // sivumäärät lasketaan, kun luettelo tai rajaus vaihtuu; kirjoittaminen vain karsii rivejä
+    const cis=scoped?nmCases(pl):null,ak=pl?'p':'n';
+    const X=scoped?nmIndex(cis,new Set(state.ex),state.os&&OSA[state.os]||0,pl):NM.all[ak]||(NM.all[ak]=nmIndex(C.map((_,i)=>i),new Set(),0,pl));
+    const n=pl?rows.map(r=>X.n.get(r.k)||0):rows.map(r=>{const t=r.t||(r.t=nmSets(r,kind)),L=kind==='e'?X.fn:X[K.o];let c=0;nmTick++;
+      for(const i of t){const a=L[i];if(a)for(const ci of a)if(nmStamp[ci]!==nmTick){nmStamp[ci]=nmTick;c++}}
+      return c});
+    nmView={key,n,size:cis?cis.length:0};
+  }
+  const n=nmView.n;
+  let ids=[];for(let i=0;i<rows.length;i++)if(n[i]>0)ids.push(i);
+  const total=ids.length;
+  if(q){const has=kwTest(q);ids=ids.filter(i=>has(rows[i].s))}
+  if(!alpha)ids.sort((a,b)=>n[b]-n[a]);       // vakaa lajittelu: yhtä yleiset pysyvät aakkosjärjestyksessä
+  const row=i=>`<div><button type="button" data-nq="${esc(rows[i].q)}"><span>${mark(rows[i].l)}</span><small>${fmtN(n[i])}</small>${rows[i].sub?`<em>${esc(rows[i].sub)}</em>`:''}</button></div>`;
+  let html='';const letters=[];
+  if(alpha){const col=new Intl.Collator('fi',{sensitivity:'base'}),vw=col.compare('V','W')===0;let last=null;
+    // väliotsikko vaihtuu, kun alkukirjain vaihtuu aakkostuksessa; jos selain aakkostaa V:n ja W:n yhteen, niillä on yhteinen otsikko
+    for(const i of ids){const L=rows[i].a.charAt(0).toUpperCase();
+      if(last===null||col.compare(L,last)!==0){last=L;letters.push(vw&&/^[VW]$/.test(L)?'V, W':L);html+=`<h3 class="kwh" id="nml-${letters.length-1}">${esc(letters[letters.length-1])}</h3>`}
+      html+=row(i)}}
+  else html=ids.map(row).join('');
+  $('nmList').innerHTML=html||`<p class="mut">Ei ${pl?'paikkoja':'nimiä'} tällä rajauksella.</p>`;
+  $('nmList').scrollTop=0;
+  $('nmAbc').innerHTML=alpha&&letters.length>1?letters.map((L,j)=>`<button type="button" data-nmj="${j}">${esc(L)}</button>`).join(''):'';
+  const what=`${fmtN(total)} ${K.w[total===1?0:1]}`,S=nmView.size;
+  $('nmInfo').textContent=(scoped
+    ?(pl&&state.p.trim()?`Nykyisen haun muut rajaukset täyttää ${mon(S,'sivu','sivua')}, ja niillä on ${what}. Napsautus vaihtaa paikkahaun tähän nimeen.`
+      :`Nykyisen haun tuloksissa (${mon(S,'sivu','sivua')}) on ${what}. Napsautus rajaa hakua nimellä.`)+(state.m==='v'?'':' Luettelo on laskettu täsmäyksellä Kirjoitusvariantit, ja napsautus vaihtaa haun siihen.')
+    :`${K.all(fmtN(total))} Napsautus hakee nimen sivut.`)
+    +` Luku on niiden sivujen määrä, joilla nimi on ${K.on}.`+(kind==='a'||kind==='p'?' Nimen alla on paikan laji, jos paikka on paikannimikorteissa.':'')+(q?` Näkyvissä ${fmtN(ids.length)}.`:'');
+}
+function openNm(places){
+  if(!NM)nmInit();
+  nmLast=document.activeElement;nmPlaces=places;nmView=null;
+  $('nmTitle').textContent=places?'Paikat':'Nimet';
+  $('nmKind').innerHTML=Object.entries(NMKIND).filter(([,K])=>!!K.pl===places).map(([k,K])=>`<option value="${k}">${esc(K.t)}</option>`).join('');
+  $('nmKind').value=nmSel[places?'p':'n'];
+  const act=nmActive(places);
+  $('nmScope').checked=act;$('nmScope').disabled=!act;   // ilman hakua luettelo kattaa koko aineiston
+  $('nmFilter').value='';$('nmFilter').placeholder=places?'Rajaa luetteloa, esim. niemi tai niitty':'Rajaa luetteloa, esim. häm';
+  $('nmBox').hidden=false;renderNm();$('nmFilter').focus();
+}
+function closeNm(){$('nmBox').hidden=true;if(nmLast&&nmLast.focus)nmLast.focus()}
+// Luettelosta valittu nimi haetaan täsmäyksellä Kirjoitusvariantit, jolla luettelon luvut on laskettu.
+// Rajatussa luettelossa nimi lisätään nimihakuun &-merkillä; paikka vaihtaa paikkahaun.
+function pickNm(q){
+  const scoped=$('nmScope').checked;
+  if(!scoped){state=blank({sort:state.sort});$('qKw').value=''}
+  state.m='v';
+  const old=state.n.trim();
+  if(nmPlaces)state.p=q;
+  else state.n=scoped&&old?(/[\/|]/.test(old)?`(${old})`:old)+' & '+q:q;
+  $('nmBox').hidden=true;writeForm();update();scrollTo({top:0});
+}
+
 /* ---------- events ---------- */
 const irti=()=>{state.ses=-1;state.sv=-1;state.back=null};      // pois yhden käräjän tai sivun näkymästä
 $('f').addEventListener('submit',e=>{e.preventDefault();if(!M)return;$('sug').style.display='none';readForm();irti();update()});
@@ -1112,6 +1308,19 @@ $('kwBox').addEventListener('click',e=>{
     if(g)state.kg=g;else if(!state.k.includes(k))state.k.push(k);
     irti();writeForm();$('kwBox').hidden=true;update();scrollTo({top:0})}
 });
+$('nmAll').addEventListener('click',()=>{if(M)openNm(false)});
+$('plAll').addEventListener('click',()=>{if(M)openNm(true)});
+$('nmClose').addEventListener('click',closeNm);
+$('nmFilter').addEventListener('input',renderNm);
+$('nmSort').addEventListener('change',renderNm);
+$('nmScope').addEventListener('change',renderNm);
+$('nmKind').addEventListener('change',()=>{nmSel[nmPlaces?'p':'n']=$('nmKind').value;renderNm()});
+$('nmBox').addEventListener('click',e=>{
+  if(e.target===$('nmBox')){closeNm();return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.nmj!==undefined){const h=$('nml-'+b.dataset.nmj);if(h)$('nmList').scrollTop=h.offsetTop}
+  else if(b.dataset.nq!==undefined)pickNm(b.dataset.nq);
+});
 $('ogAll').addEventListener('click',()=>{if(M)openOg()});
 $('ogClose').addEventListener('click',closeOg);
 $('ogFilter').addEventListener('input',renderOg);
@@ -1129,12 +1338,12 @@ $('kcClose').addEventListener('click',closeCard);
 $('kcBox').addEventListener('click',e=>{if(e.target===$('kcBox'))closeCard()});
 addEventListener('keydown',e=>{
   if(e.key==='Tab'){                             // sarkain pysyy avoimessa ikkunassa
-    const box=['kcBox','kwBox','ogBox','aiBox'].map($).find(b=>!b.hidden);if(!box)return;
+    const box=['kcBox','nmBox','kwBox','ogBox','aiBox'].map($).find(b=>!b.hidden);if(!box)return;
     const f=[...box.querySelectorAll('button,a[href],input,select,textarea')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
     const i=f.indexOf(document.activeElement);
     if(e.shiftKey?i<=0:i<0||i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}
     return}
-  if(e.key!=='Escape')return;if(!$('kcBox').hidden)closeCard();else if(!$('kwBox').hidden)closeKw();else if(!$('ogBox').hidden)closeOg();else if(!$('aiBox').hidden)closeAI()});
+  if(e.key!=='Escape')return;if(!$('kcBox').hidden)closeCard();else if(!$('nmBox').hidden)closeNm();else if(!$('kwBox').hidden)closeKw();else if(!$('ogBox').hidden)closeOg();else if(!$('aiBox').hidden)closeAI()});
 
 /* ---------- load ---------- */
 // Aineisto on tämän tiedoston lopussa (script-elementti kdata). Sen kirjoittaa hakuohjelma/rakenna.py.
