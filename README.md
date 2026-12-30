@@ -33,6 +33,8 @@ Viitteet osoittavat 24 548 tuomiokirjan sivulle. Asiasanoja on 1 275, ja ne on r
 - Rajata haun pitäjään, vuosiin ja kortiston osaan.
 - Yhdistää nimen kirjoitusasut (esimerkiksi Hämäläinen, Hämäläin ja Hämelein) ja käyttää jokerimerkkejä.
 - Hakea useita henkilöitä kerralla merkeillä & (ja), / (tai) ja ! (ei).
+- Selata nimiä ja paikkoja luettelona: suku- ja liikanimet, henkilöt, ristimänimet ja etunimet sekä paikannimet, paikkojen sijainnit ja henkilöiden kotipaikat. Saman nimen kirjoitusasut ovat yhdellä rivillä, ja napsautus hakee nimen.
+- Rajata nimihaun kortiston osaan tarkenteella (`sukunimi:`, `henkilö:`, `ristimänimi:` tai `etunimi:`) ja hakea paikan koko nimellä lainausmerkeissä (`"Lappee"` ei löydä Lappeenrantaa).
 - Avata kortin koko tekstin ja kortin kuvan Digihakemistossa tai Astiassa.
 - Avata tuomiokirjan sivun arvioidun kuvan Digihakemistossa tai Astiassa.
 - Kopioida tulokset tai ladata ne CSV-tiedostona.
@@ -78,4 +80,6 @@ Ohjelma perustuu Käkisalmen tuomiokirjakortiston hakukoneeseen.
 
 Jari Aro, jari.t.aro at gmail.com
 
-Versio 1.0, 28.12.2026
+Versio 1.1, 30.12.2026
+
+Versiossa 1.1 lisättiin nimi- ja paikkaluettelot (*Kaikki nimet* ja *Kaikki paikat*), nimihaun tarkenteet ja paikan haku koko nimellä.
